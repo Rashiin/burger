@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff9fc6">
+<title>Wobble Burger | Land every layer</title>
+<meta name="description" content="Drop each layer straight, build your own burger, or just send a message. A demo burger bar with the kitchen's order screen.">
+<meta property="og:title" content="Can you stack it 100% straight?">
+<meta property="og:description" content="Drop every layer. Then order your burger with one message.">
+<meta property="og:image" content="https://rashiin.github.io/burger/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 14C3 7 9 4 16 4s13 3 13 10z' fill='%23d98a35'/><rect x='2' y='15' width='28' height='4' rx='2' fill='%2369ae2f'/><rect x='3' y='19' width='26' height='4' rx='2' fill='%234a2413'/><path d='M3 24h26c0 3-2 5-5 5H8c-3 0-5-2-5-5z' fill='%23d98a35'/></svg>">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-step="play" data-view="shop">
+<main id="shop">
+  <canvas id="c" aria-label="A burger being stacked layer by layer"></canvas>
+  <header><b>Wobble Burger</b><button id="toPanel" class="link">Kitchen <i id="badge" hidden>0</i></button></header>
+  <div id="top">
+    <h1 id="title" aria-live="polite">Land it 100% straight</h1>
+    <p id="num" aria-live="off">0%</p>
+  </div>
+  <div id="dock">
+    <section class="s-play"><button id="drop" class="big">Drop the beef</button><button class="soft mk">Build your own burger</button></section>
+    <section class="s-done"><button id="order" class="big">Order it with a message</button><div class="row even"><button class="soft mk">Build your own</button><button id="again" class="soft">Play again</button></div></section>
+    <section class="s-make">
+      <div id="maker">
+        <div id="tabs" role="tablist" aria-label="Build your burger"><button role="tab" data-t="ready">Ideas</button><button role="tab" data-t="layers">Layers</button><button role="tab" data-t="bun">Bun</button><button role="tab" data-t="sauce">Sauce</button></div>
+        <div id="pane" role="tabpanel"></div>
+      </div>
+      <div class="row"><button id="take" class="big">Order</button><button id="leave" class="soft">Back</button></div>
+    </section>
+    <section class="s-write">
+      <form id="form">
+        <label for="msg" id="ask">Order in your own words</label>
+        <textarea id="msg" rows="3" maxlength="400" placeholder="What would you like, and when?"></textarea>
+        <div class="tips" aria-label="Examples"><button type="button">Dinner</button><button type="button">Allergy</button><button type="button">Office lunch</button></div>
+        <div class="row"><button class="big" id="send">Send</button><button type="button" class="soft" id="back">Back</button></div>
+      </form>
+    </section>
+    <section class="s-sent"><div id="chat"></div><div class="row"><button id="see" class="big">See the ticket</button><button id="new" class="soft">New order</button></div></section>
+    <p class="fine">Demo restaurant, no real orders. Made by <a href="https://www.instagram.com/tryable.studio/">@tryable.studio</a></p>
+  </div>
+</main>
+<aside id="panel" aria-label="Kitchen screen">
+  <header><b>Kitchen</b><button id="toShop" class="link">Back to the menu</button></header>
+  <div id="sum"></div>
+  <ol id="list"></ol>
+  <p class="fine">In this demo a small set of rules reads the message. A live restaurant would use an AI model, and a person still checks every order and every allergy. <button id="clear" class="link">Reset orders</button></p>
+</aside>
+<script type="module" src="main.js"></script>
+</body>
+</html>
